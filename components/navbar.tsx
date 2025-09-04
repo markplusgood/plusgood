@@ -3,10 +3,10 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Locale, localeNames, localeUrls } from '@/lib/i18n';
 import { Translations } from '@/lib/translations';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { LocaleSwitcher } from '@/components/locale-switcher';
 
 interface NavbarProps {
   locale: Locale;
@@ -17,35 +17,26 @@ interface NavbarProps {
 export function Navbar({ locale, translations, onLocaleChange }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const handleLocaleChange = (newLocale: string) => {
-    if (newLocale !== locale) {
-      onLocaleChange(newLocale as Locale);
-    }
-  };
-
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">+</span>
-            </div>
-            <span className="text-xl font-bold text-foreground">PlusGood</span>
+          <Link href="/" className="flex items-center">
+            <span className="text-xl font-bold text-foreground">Mark PlusGood</span>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <Link
               href="/about"
-              className="text-foreground/80 hover:text-foreground transition-colors"
+              className="text-foreground/80 hover:text-accent transition-colors"
             >
               {translations.nav.about}
             </Link>
             <Link
               href="/services"
-              className="text-foreground/80 hover:text-foreground transition-colors"
+              className="text-foreground/80 hover:text-accent transition-colors"
             >
               {translations.nav.services}
             </Link>
@@ -62,18 +53,11 @@ export function Navbar({ locale, translations, onLocaleChange }: NavbarProps) {
             <ThemeToggle />
 
             {/* Locale Switcher */}
-            <Select value={locale} onValueChange={handleLocaleChange}>
-              <SelectTrigger className="w-24">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {Object.entries(localeNames).map(([code, name]) => (
-                  <SelectItem key={code} value={code}>
-                    {name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <LocaleSwitcher
+              locale={locale}
+              translations={translations}
+              onLocaleChange={onLocaleChange}
+            />
 
             {/* Mobile Menu Button */}
             <Button
@@ -114,14 +98,14 @@ export function Navbar({ locale, translations, onLocaleChange }: NavbarProps) {
             <div className="px-2 pt-2 pb-3 space-y-1">
               <Link
                 href="/about"
-                className="block px-3 py-2 text-foreground/80 hover:text-foreground hover:bg-accent rounded-md transition-colors"
+                className="block px-3 py-2 text-foreground/80 hover:text-accent hover:bg-accent rounded-md transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {translations.nav.about}
               </Link>
               <Link
                 href="/services"
-                className="block px-3 py-2 text-foreground/80 hover:text-foreground hover:bg-accent rounded-md transition-colors"
+                className="block px-3 py-2 text-foreground/80 hover:text-accent hover:bg-accent rounded-md transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {translations.nav.services}
@@ -131,6 +115,37 @@ export function Navbar({ locale, translations, onLocaleChange }: NavbarProps) {
                   {translations.nav.talkToMe}
                 </Link>
               </Button>
+
+              {/* Mobile Locale Switcher */}
+              <div className="mt-4 pt-4 border-t border-border">
+                <div className="px-3 py-2 text-sm text-foreground/60">
+                  {translations.nav.language || 'Language'}
+                </div>
+                <div className="space-y-1">
+                  {Object.entries(localeNames).map(([code, name]) => {
+                    const isActive = code === locale;
+                    const display = code === 'en' ? '🇺🇸 English' :
+                      code === 'ru' ? '🇷🇺 Русский' :
+                        '✨ Nonverbal';
+
+                    return (
+                      <button
+                        key={code}
+                        onClick={() => {
+                          onLocaleChange(code as Locale);
+                          setIsMenuOpen(false);
+                        }}
+                        className={`w-full px-3 py-2 text-left rounded-md transition-colors ${isActive
+                          ? 'bg-accent text-accent-foreground'
+                          : 'text-foreground/80 hover:text-foreground hover:bg-accent'
+                          }`}
+                      >
+                        {display}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         )}

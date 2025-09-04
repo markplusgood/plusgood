@@ -5,6 +5,7 @@ export interface Translations {
     about: string;
     services: string;
     talkToMe: string;
+    language: string;
   };
   hero: {
     headline: string;
@@ -34,6 +35,7 @@ export const translations: Record<Locale, Translations> = {
       about: 'About',
       services: 'Services',
       talkToMe: 'Talk to me',
+      language: 'Language',
     },
     hero: {
       headline: 'Tailored AI solutions, for good.',
@@ -78,6 +80,7 @@ export const translations: Record<Locale, Translations> = {
       about: 'О нас',
       services: 'Услуги',
       talkToMe: 'Поговорить со мной',
+      language: 'Язык',
     },
     hero: {
       headline: 'Индивидуальные ИИ решения, для добра.',
@@ -122,6 +125,7 @@ export const translations: Record<Locale, Translations> = {
       about: '🎭',
       services: '🎭',
       talkToMe: '🎭',
+      language: '🎭',
     },
     hero: {
       headline: '🎭',
